@@ -1,0 +1,156 @@
+.update-form {
+  max-width: 400px;
+  padding: 10px 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.update-form input[type="text"],
+.update-form input[type="password"],
+.update-form input[type="submit"] {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.update-form input[type="submit"] {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.update-form input[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000, #a018ff);
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Profile Card Container */
+#profileContainer {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Profile Card */
+#profileCard {
+  width: 100%;
+  max-width: 600px;
+  padding: 40px;
+  border-radius: 16px;
+ 
+}
+
+#profileTitle {
+  font-size: 30px;
+  color: #6a0dad;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* Profile Details */
+#profileDetails {
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 20px;
+  text-align: left;
+  font-size: 17px;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #000000, #a018ff);
+  font-family: 'Roboto', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.hero {
+  padding: 73px 40px;
+  background: linear-gradient(135deg, #001f3f, #a018ff);
+  color: black;
+  border-bottom-left-radius: 50% 20px;
+  border-bottom-right-radius: 50% 20px;
+}
+
+.header {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  padding: 20px 0;
+  border-bottom: 3px solid #001f3f;
+  letter-spacing: 1.5px;
+}
+
+.form-label {
+  font-weight: bold;
+  color: black;
+}
+ 
+
+.signup-card label {
+  color: black;
+  font-weight: bold;
+}
+
+
+.signup-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 1s ease-out forwards;
+}
+
+.signup-card h2 {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #003366;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+ 
+.form-group label {
+  font-weight: 600;
+  color: #333;
+}  
+
+
+.form-control {
+  border-radius: 6px;
+  padding: 12px;
+  border: 1px solid #ccc;
+
+}
+.form-control:focus {
+  border-color: #a018ff;
+  box-shadow: 0 0 8px rgba(187, 0, 255, 0.33);
+}
+

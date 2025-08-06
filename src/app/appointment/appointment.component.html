@@ -1,0 +1,360 @@
+
+<div   class="container p-3">
+
+  <h4 class="mb-4 fw-bold">Quick Access Options</h4>
+
+<!-- Horizontal Button Group -->
+<div class="d-flex flex-wrap gap-3 mb-5">
+  <button
+    *ngIf="!bPatient"
+    [ngClass]="activeAction === 'doctorsviewup' ? 'active-btn' : 'btn btn-primary'"
+    (click)="viewUpcomingAppointmentsByDoctor()"
+  >
+    <i class="bi bi-calendar-event-fill me-1"></i> Upcoming Appointments
+  </button>
+
+  <button
+    *ngIf="!bPatient"
+    [ngClass]="activeAction === 'doctorsview' ? 'active-btn' : 'btn btn-primary'"
+    (click)="viewAllDoctorAppointments()"
+  >
+    <i class="bi bi-list-check me-1"></i> All Appointments
+  </button>
+
+  <button
+    *ngIf="bPatient"
+    [ngClass]="activeAction === 'selectDoctor' ? 'active-btn' : 'btn btn-info'"
+    (click)="handleBookingByDoctorSelecting()"
+  >
+    <i class="bi bi-person-plus-fill me-1"></i> Select Doctor
+  </button>
+
+  <button
+    *ngIf="bPatient"
+    [ngClass]="activeAction === 'booking' ? 'active-btn' : 'btn btn-info'"
+    (click)="handleBooking()"
+  >
+    <i class="bi bi-calendar-plus-fill me-1"></i> Book Appointment
+  </button>
+
+  <button
+    *ngIf="bPatient"
+    [ngClass]="activeAction === 'viewpatient' ? 'active-btn' : 'btn btn-info'"
+    (click)="viewAppointmentsByPatient()"
+  >
+    <i class="bi bi-eye-fill me-1"></i> View Appointments
+  </button>
+</div>
+
+
+<!-- Card Descriptions -->
+<div *ngIf="bShowCardDescription" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+  <div *ngIf="!bPatient" class="col">
+    <div class="card h-100 shadow-sm border-start border-primary border-4 cardDesc">
+      <div class="card-body">
+        <h5 class="card-title text-primary">
+          <i class="bi bi-calendar-event-fill me-2"></i> Upcoming Appointments
+        </h5>
+        <p class="card-text">
+          As a doctor, check the list of your upcoming scheduled appointments to stay organized.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!bPatient" class="col">
+    <div class="card h-100 shadow-sm border-start border-primary border-4 cardDesc">
+      <div class="card-body">
+        <h5 class="card-title text-primary">
+          <i class="bi bi-list-check me-2"></i> All Appointments
+        </h5>
+        <p class="card-text">
+          Doctors can view a complete history of all appointments including completed and canceled ones.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="bPatient" class="col">
+    <div class="card h-100 shadow-sm border-start border-success border-4 cardDesc">
+      <div class="card-body">
+        <h5 class="card-title text-success">
+          <i class="bi bi-person-plus-fill me-2"></i> Select Doctor
+        </h5>
+        <p class="card-text">
+          Patients can browse doctors by specialization and choose one that fits their needs.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="bPatient" class="col">
+    <div class="card h-100 shadow-sm border-start border-success border-4 cardDesc">
+      <div class="card-body">
+        <h5 class="card-title text-success">
+          <i class="bi bi-calendar-plus-fill me-2"></i> Book Appointment
+        </h5>
+        <p class="card-text">
+          Patients can directly book an appointment based on availability without selecting a specific doctor.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="bPatient" class="col">
+    <div class="card h-100 shadow-sm border-start border-info border-4 cardDesc">
+      <div class="card-body">
+        <h5 class="card-title text-info">
+          <i class="bi bi-eye-fill me-2"></i> View Appointments
+        </h5>
+        <p class="card-text">
+          Patients can track all of their upcoming and past bookings from one place.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+  
+
+  <div class="bookingBySelection container mt-4" *ngIf="bShowDoctorSelection && bPatient">
+    <label class="form-label fw-semibold">Specialization</label>
+    &nbsp;
+    <select class="form-select d-inline-block w-auto me-2" [(ngModel)]="selectedDomain">
+      <option value="" disabled selected>Select Specialization</option>
+      <option value="general physician">General Physician</option>
+      <option value="dentist">Dentist</option>
+      <option value="dermotologist">Dermotologist</option>
+      <option value="neurologist">Neurologist</option>
+      <option value="cardiologist">Cardiologist</option>
+      <option value="orthopedist">Orthopedist</option>
+      <option value="nephrologist">Nephrologist</option>
+      <option value="pediatrician">Pediatrician</option>
+    </select>
+  
+    <button class="btn btn-primary" (click)="handleSearch()">
+      <i class="bi bi-search"></i> Search
+    </button>
+    <div class="notfound" style="margin: 8px;" *ngIf="doctorList && doctorList.length==0">
+      No Doctors Found 
+    </div>
+    <div *ngIf="doctorList && doctorList.length>0" class="row mt-4">
+    
+      <div  class="col-md-6" *ngFor="let doct of doctorList">
+        <div class="card shadow-sm doctor-card p-3 mb-4 rounded-4 border-start border-5 border-primary">
+          <div class="card-body">
+            <h5 class="card-title text-primary">
+              <i class="bi bi-person-circle me-2"></i>Dr. {{ doct.doctorname }}
+            </h5>
+            <p class="card-text mb-1"><i class="bi bi-person-badge-fill me-2"></i><strong>ID:</strong> {{ doct.doctorid }}</p>
+            <p class="card-text mb-1"><i class="bi bi-heart-pulse me-2"></i><strong>Specialization:</strong> {{ doct.domain }}</p>
+            <p class="card-text mb-1"><i class="bi bi-award me-2"></i><strong>Degree:</strong> {{ doct.degree }}</p>
+            <p class="card-text mb-3"><i class="bi bi-briefcase-fill me-2"></i><strong>Experience:</strong> {{ doct.experience }} years</p>
+            <button class="btn btn-success w-100" (click)="handleBookNowByDoctor(doct)">
+              <i class="bi bi-calendar-check-fill me-2"></i>Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- Booking Form -->
+  <form *ngIf="!role && bshowBookingForm" [formGroup]="appointForm" class="appointment-form" (submit)="bookAppointment()">
+    <h4 class="mb-4 text-center text-primary">Book Appointment</h4>
+
+
+    <div class="form-group mb-3">
+      <label for="doctorid">Doctor ID</label>
+      <input type="text"   class="form-control" id="doctorid" placeholder="Enter doctor ID" formControlName="doctorid" />
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="doctorname">Doctor Name</label>
+      <input type="text"   class="form-control" id="doctorname" placeholder="Enter doctor ID" formControlName="doctorname" />
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="note">Note</label>
+      <input type="text" class="form-control" id="note" placeholder="Enter appointment note" formControlName="note" />
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="appointmentdate">Date</label>
+      <input [min]="minDate" type="date" class="form-control" id="appointmentdate" formControlName="appointmentdate" />
+    </div>
+
+    <div class="mb-3">
+      <button type="button" class="btn btn-secondary" (click)="handleAvailabilityStatus()">
+        View Availability Status
+      </button>
+    </div>
+
+    <div *ngIf="bshowAvailabilityStatus" class="mb-4">
+      <label class="fw-bold d-block mb-2">Select Available Time Slot:</label>
+      <div class="d-flex flex-wrap gap-2">
+        <div *ngFor="let slot of availabilitySlots; let i = index"
+        class="slot-box"
+        [ngClass]="{
+          'available-slot': availabilityStatus[i] === 'T',
+          'unavailable-slot': availabilityStatus[i] !== 'T',
+          'selected-slot': selectedSlot === slot
+        }"
+        (click)="availabilityStatus[i] === 'T' && selectSlot(slot)">
+     {{ displaySlotLabels[i] }}
+   </div>
+   
+   
+      </div>
+
+      <div class="mt-3">
+        <span class="legend-box available-slot me-2"></span> <small>Available</small>
+        <span class="legend-box unavailable-slot ms-3 me-2"></span> <small>Unavailable</small>
+        <span class="legend-box selected-slot ms-3 me-2"></span> <small>Selected</small>
+      </div>
+    </div>
+
+
+    <input type="submit" class="btn btn-primary w-100" value="Submit" />
+  </form>
+
+<div *ngIf= "  bshowAppointmentsForPatient || bshowUpcomingAppointmentsForDoctors || bshowUpAllAppointmentsForDoctors  ">
+  <div class="legends">
+    <div class="d-flex align-items-center">
+      <span class="legend-box bg-success me-2"></span>
+      <small class="text-muted">If the row is green indicating the appointment has been completed</small>
+    </div>
+    <div class="d-flex align-items-center">
+      <span class="legend-box bg-danger me-2"></span>
+      <small class="text-muted">If the row is red indicating the appointment has been cancelled</small>
+    </div>
+  </div>
+
+
+  
+  <!-- Table -->
+  <div  class="notfound" *ngIf="appointmentList && appointmentList.length===0">
+        No Appointments Found
+  </div>
+  <table *ngIf="appointmentList && appointmentList.length>0" class="table table-bordered table-hover shadow rounded-3 overflow-hidden appointment-table text-center">
+    <thead class="table-primary">
+      <tr>
+        <th>Appointment ID</th>
+        <th *ngIf="!bPatient">Patient ID</th>
+        <th *ngIf="!bPatient">Patient Name</th>
+
+        <th *ngIf="bPatient">Doctor ID</th>
+        <th *ngIf="bPatient">Doctor Name</th>
+        <th>Note</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Time Slot</th>
+        <th *ngIf="!bPatient">Actions</th> <!-- Only one header column instead of colspan -->
+      </tr>
+    </thead>
+  
+    <tbody>
+      <tr *ngFor="let ob of appointmentList"
+          [ngClass]="{
+            'table-success': ob.status.toLowerCase() === 'completed',
+            'table-danger': ob.status.toLowerCase() === 'cancelled'
+          }">
+        <td>{{ ob.appointmentid }}</td>
+        <td *ngIf="!bPatient">{{ ob.patientid }}</td>
+        <td *ngIf="!bPatient">{{ ob.patientname }}</td>
+        <td *ngIf="bPatient">{{ ob.doctorid }}</td>
+        <td *ngIf="bPatient">{{ ob.doctorname }}</td>
+        <td>{{ ob.note }}</td>
+        <td class="fw-semibold text-capitalize">{{ ob.status }}</td>
+        <td>{{ ob.appointmentdate }}</td>
+        <td>{{labelTimeDict[ob.timeslot]}}</td>
+  
+        <!-- Render actions only for doctor view -->
+        <td *ngIf="!bPatient">
+          <div class="d-flex flex-wrap justify-content-center gap-1">
+            <button *ngIf="ob.status.toLowerCase() !== 'completed' && ob.status.toLowerCase() !== 'cancelled'"
+                    class="btn btn-warning btn-sm"
+                    (click)="handleReschedule(ob)">
+              Reschedule
+            </button>
+            <button *ngIf="ob.status.toLowerCase() !== 'completed' && ob.status.toLowerCase() !== 'cancelled'"
+                    class="btn btn-success btn-sm"
+                    (click)="completeAppointment(ob.appointmentid)">
+              Complete
+            </button>
+            <button *ngIf="ob.status.toLowerCase() !== 'cancelled' && ob.status.toLowerCase() !== 'completed'"
+                    class="btn btn-danger btn-sm"
+                    (click)="cancelAppointment(ob.appointmentid)">
+              Cancel
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+</div>
+
+  <!-- Modal Template -->
+  <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form *ngIf="bshowUpdateForm" [formGroup]="appointForm" (ngSubmit)="resheduleAppointment()">
+          <div class="modal-header">
+            <h5 class="modal-title">Reschedule Appointment</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div *ngIf="loading" class="text-center mb-3">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+            <div class="form-group mb-3">
+              <label for="appointmentdate">New Date</label>
+              <input  [min]="minDate" type="date" class="form-control" id="appointmentdate" formControlName="appointmentdate" />
+            </div>
+
+            <div class="mb-3">
+              <button type="button" class="btn btn-secondary" (click)="handleAvailabilityStatusByDoctor()">
+                View Your Availability status : 
+              </button>
+            </div>
+            <div *ngIf="bshowAvailabilityStatus" class="mb-4">
+              <label class="fw-bold d-block mb-2">Select Available Time Slot:</label>
+              <div class="d-flex flex-wrap gap-2">
+                <div *ngFor="let slot of availabilitySlots; let i = index"
+                class="slot-box"
+                [ngClass]="{
+                  'available-slot': availabilityStatus[i] === 'T',
+                  'unavailable-slot': availabilityStatus[i] !== 'T',
+                  'selected-slot': selectedSlot === slot
+                }"
+                (click)="availabilityStatus[i] === 'T' && selectSlot(slot)">
+             {{ displaySlotLabels[i] }}
+           </div>
+           
+           
+              </div>
+        
+              <div class="mt-3">
+                <span class="legend-box available-slot me-2"></span> <small>Available</small>
+                <span class="legend-box unavailable-slot ms-3 me-2"></span> <small>Unavailable</small>
+                <span class="legend-box selected-slot ms-3 me-2"></span> <small>Selected</small>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary" [disabled]="loading">
+              {{ loading ? 'Updating...' : 'Update' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

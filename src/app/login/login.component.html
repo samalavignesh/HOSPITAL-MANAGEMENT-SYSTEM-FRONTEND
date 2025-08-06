@@ -1,0 +1,43 @@
+<div class="header">Hospital Management System</div>
+<div class=" d-flex justify-content-center hero">
+    <div class="login-container">
+      <div class="login_decison">
+         <a style="color: blue;"  href="/doctorlogin">Go to Doctor's Login</a>
+      </div>
+      <h2 class="login-title">Patient Login</h2>
+      <form [formGroup]="loginForm" (submit)="loginUser()">
+        <div class="form-group">
+          <label> Email</label>
+          <input
+            type="email"
+            class="form-control"
+            id="loginEmail"
+            formControlName="email"
+            placeholder="Enter email"
+            required>
+          <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="text-danger">
+            Please enter a valid email.
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 10px;">
+          <label> Password</label>
+          <input
+            type="password"
+            class="form-control"
+            formControlName="password"
+            placeholder="Enter password"
+            required>
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="text-danger">
+            Password is required.
+          </div>
+        </div>
+        <button type="submit" class="btn btn-login btn-block" > Login</button>
+
+        <div class="login-link">
+           <p style="text-align: center; color: black;">
+            Don't have an Account ? <a href="/register">Register here </a>
+           </p>  
+        </div>
+      </form>
+    </div>
+  </div>

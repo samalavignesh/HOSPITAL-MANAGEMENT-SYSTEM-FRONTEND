@@ -1,0 +1,278 @@
+<div class="avail_cont">
+  <div class="options" style="padding-top: 10px">
+    <div
+      class="card opt"
+      style="width: 23rem; height: 3rem; cursor: pointer"
+      (click)="setAvailability()"
+    >
+      <i class="bi bi-plus-square"> Set Availability</i>
+    </div>
+    <div
+      class="card opt"
+      style="width: 23rem; height: 3rem; cursor: pointer"
+      (click)="viewAvailability()"
+    >
+      <i class="bi bi-search"> View Schedules</i>
+    </div>
+    <div
+      class="card opt"
+      style="width: 23rem; height: 3rem; cursor: pointer"
+      (click)="weekSchedules(curDoctor)"
+    >
+      <i class="bi bi-calendar3"> Week Schedules</i>
+    </div>
+  </div>
+  <div class="descCards container mt-4" *ngIf="bhsowDescCards">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-primary">
+          <div class="card-body">
+            <h5 class="card-title text-primary">
+              <i class="bi bi-plus-square-fill me-2"></i>Set Availability
+            </h5>
+            <p class="card-text">
+              Define your available hours for appointments. Manage your working hours effectively so you only get booked when you're truly free. Stay in control of your daily schedule.
+            </p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-info">
+          <div class="card-body">
+            <h5 class="card-title text-info">
+              <i class="bi bi-search me-2"></i>View Schedules
+            </h5>
+            <p class="card-text">
+              View the complete daily schedule of doctors. Make quick changes in real time to keep the practice running smoothly and ensure efficient patient flow.
+            </p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-success">
+          <div class="card-body">
+            <h5 class="card-title text-success">
+              <i class="bi bi-calendar3 me-2"></i>Week Schedules
+            </h5>
+            <p class="card-text">
+              Get a bird's-eye view of your weekly schedule. Anticipate busy periods, allocate resources, and prepare your team for upcoming appointments with confidence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="form_cont" *ngIf="bset == true">
+    <form [formGroup]="setAv" (submit)="set()" class="setavform">
+     
+      Choose the Date: <br />
+      <br />
+      <input type="date" [min]="minDate" name="date" formControlName="date" />
+      <div class="leg">
+        <i class="bi-circle-fill text-success"> Doctor is Available</i>
+        <i class="bi-circle-fill text-danger"> Doctor is Not Available</i>
+      </div>
+      <br />
+      Choose the Time Slots are Available: <br />
+      <br />
+      <div id="timeslot">
+        <div
+          [ngClass]="bs1 == true ? 'btn btn-success' : 'btn btn-danger1'"
+          (click)="slot1()"
+          class="ts"
+        >
+          9 AM - 10 AM
+        </div>
+        &nbsp;
+        <div
+          [ngClass]="bs2 == true ? 'btn btn-success' : 'btn btn-danger1'"
+          (click)="slot2()"
+          class="ts"
+        >
+          10 AM - 11 AM
+        </div>
+        &nbsp;
+        <div
+          [ngClass]="bs3 == true ? 'btn btn-success' : 'btn btn-danger1'"
+          (click)="slot3()"
+          class="ts"
+        >
+          11 AM - 12 PM
+        </div>
+        &nbsp;
+        <div
+          [ngClass]="bs4 == true ? 'btn btn-success' : 'btn btn-danger1'"
+          (click)="slot4()"
+          class="ts"
+        >
+          12 PM - 1 PM
+        </div>
+        &nbsp;<br /><br />
+        <div
+          [ngClass]="bs5 == true ? 'btn btn-success' : 'btn btn-danger1'"
+          (click)="slot5()"
+          class="ts"
+        >
+          2 PM - 3 PM
+        </div>
+        &nbsp;
+        <div
+          [ngClass]="bs6 == true ? 'btn btn-success' : 'btn btn-danger1'"
+          (click)="slot6()"
+          class="ts"
+        >
+          3 PM - 4 PM
+        </div>
+        &nbsp;
+        <div
+          [ngClass]="bs7 == true ? 'btn btn-success' : 'btn btn-danger1'"
+          (click)="slot7()"
+          class="ts"
+        >
+          4 PM - 5 PM
+        </div>
+        &nbsp;
+        <div
+          [ngClass]="bs8 == true ? 'btn btn-success' : 'btn btn-danger1'"
+          (click)="slot8()"
+          class="ts"
+        >
+          5 PM - 6 PM
+        </div>
+      </div>
+      <br /><br />
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+  <div *ngIf="bview == true">
+    <form [formGroup]="viewForm" (submit)="view()" class="viewavform">
+      Choose the Date: <br />
+      <br />
+      <input type="date" name="tdate" formControlName="tdate" /><br />
+      <div *ngIf="btime == false">
+        <button class="btn btn-primary">View</button>
+      </div>
+      <div *ngIf="btime == true">
+        <div class="leg">
+          <i class="bi-circle-fill text-success"> Doctor is Available</i>
+          <i class="bi-circle-fill text-danger"> Doctor is Not Available</i>
+        </div>
+        <br />
+        <br />
+        <div id="timeslot">
+          <div
+            [ngClass]="bs1 == true ? 'btn btn-success' : 'btn btn-danger1'"
+            (click)="slot1()"
+            class="ts"
+          >
+            9 AM - 10 AM
+          </div>
+          &nbsp;
+          <div
+            [ngClass]="bs2 == true ? 'btn btn-success' : 'btn btn-danger1'"
+            (click)="slot2()"
+            class="ts"
+          >
+            10 AM - 11 AM
+          </div>
+          &nbsp;
+          <div
+            [ngClass]="bs3 == true ? 'btn btn-success' : 'btn btn-danger1'"
+            (click)="slot3()"
+            class="ts"
+          >
+            11 AM - 12 PM
+          </div>
+          &nbsp;
+          <div
+            [ngClass]="bs4 == true ? 'btn btn-success' : 'btn btn-danger1'"
+            (click)="slot4()"
+            class="ts"
+          >
+            12 PM - 1 PM
+          </div>
+          &nbsp; <br />
+          <br />
+          <div
+            [ngClass]="bs5 == true ? 'btn btn-success' : 'btn btn-danger1'"
+            (click)="slot5()"
+            class="ts"
+          >
+            2 PM - 3 PM
+          </div>
+          &nbsp;
+          <div
+            [ngClass]="bs6 == true ? 'btn btn-success' : 'btn btn-danger1'"
+            (click)="slot6()"
+            class="ts"
+          >
+            3 PM - 4 PM
+          </div>
+          &nbsp;
+          <div
+            [ngClass]="bs7 == true ? 'btn btn-success' : 'btn btn-danger1'"
+            (click)="slot7()"
+            class="ts"
+          >
+            4 PM - 5 PM
+          </div>
+          &nbsp;
+          <div
+            [ngClass]="bs8 == true ? 'btn btn-success' : 'btn btn-danger1'"
+            (click)="slot8()"
+            class="ts"
+          >
+            5 PM - 6 PM
+          </div>
+        </div>
+        <br />
+        <br />
+        <button class="btn btn-primary" (click)="updateAvv(av)">Update</button
+        >&nbsp;
+      </div>
+    </form>
+  </div>
+  <div *ngIf="bweek == true" style="width: 98%">
+    <br />
+    <div class="leg">
+      <i class="bi-check-circle-fill text-success"> Doctor is Available</i>
+      <i class="bi-x-circle-fill text-danger"> Doctor is Not Available</i>
+    </div>
+    <table class="table table-bordered text-center align-middle">
+      <thead>
+        <th>DATE</th>
+        <th>9 AM - 10 AM</th>
+        <th>10 AM - 11 AM</th>
+        <th>11 AM - 12 PM</th>
+        <th>12 PM - 1 PM</th>
+        <th>2 PM - 3 PM</th>
+        <th>3 PM - 4 PM</th>
+        <th>4 PM - 5 PM</th>
+        <th>5 PM - 6 PM</th>
+      </thead>
+      <tbody>
+        <tr *ngFor="let av of avList">
+          <td>{{ av.date }}</td>
+          <ng-container *ngFor="let slot of av.timeslot.split('')">
+            <td
+              [ngClass]="slot === 'T' ? 'active' : 'inactive'"
+              [attr.title]="slot === 'T' ? 'Available' : 'Not Available'"
+            >
+              <i
+                class="bi"
+                [ngClass]="
+                  slot === 'T'
+                    ? 'bi-check-circle-fill text-success'
+                    : 'bi-x-circle-fill text-danger'
+                "
+              ></i>
+            </td>
+          </ng-container>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

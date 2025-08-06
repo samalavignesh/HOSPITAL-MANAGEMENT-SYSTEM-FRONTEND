@@ -1,0 +1,84 @@
+.buttons_grp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.appointment-form {
+  max-width: 600px;
+  margin: auto;
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.slot-box {
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  width: 150px;
+  transition: transform 0.2s;
+}
+
+.slot-box:hover {
+  transform: scale(1.05);
+}
+
+.available-slot {
+  background-color: #28a745;
+  cursor: pointer;
+}
+
+.unavailable-slot {
+  background-color: #dc3545;
+  cursor: not-allowed;
+}
+
+.selected-slot{
+
+  background-color: #0d6efd;
+  border: 2px solid #004bcb;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+.appointment-table th, .appointment-table td {
+  vertical-align: middle !important;
+  text-align: center;
+}
+
+.legends{
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.active-btn {
+  box-shadow: 0 0 0.5rem rgba(0, 123, 255, 0.5);
+  transform: scale(1.03);
+  font-weight: bold;
+  border: 2px solid #00000030;
+}
+
+
+.notfound{
+
+  padding: 10px;
+  background-color: rgba(57, 213, 231, 0.878);
+  color: black;
+  text-align: center;
+  font-weight: bolder;
+}

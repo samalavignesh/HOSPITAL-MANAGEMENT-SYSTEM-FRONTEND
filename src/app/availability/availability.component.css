@@ -1,0 +1,122 @@
+*{
+    font-size:large;
+ 
+}
+.active {
+    background-color: #e6ffe6;
+    transition: background-color 0.3s ease;
+}
+ 
+.inactive {
+    background-color: #ffe6e6;
+    transition: background-color 0.3s ease;
+}
+ 
+.avail_cont {
+    background: radial-gradient(circle at center, #cce3e3ab, #b7baea);
+    min-height: 100vh;
+}
+ 
+.form_cont {
+    backdrop-filter: blur(80px);
+    box-shadow: #ffe6e6;
+}
+ 
+#appointment {
+    margin-bottom: 20px;
+}
+ 
+#medicalhistory {
+    margin-bottom: 20px;
+}
+ 
+#availabilitystatus {
+    margin-bottom: 20px;
+}
+ 
+.setavform,
+.viewavform {
+    margin: 0 auto;
+    border: 3px solid black;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 67%;
+    margin-top: 20px;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+ 
+.btn {
+    width: 160px;
+}
+ 
+input {
+    width: 200px;
+}
+ 
+.ts {
+    border: 3px solid rgb(56, 47, 47);
+}
+ 
+td:hover {
+    cursor: pointer;
+    transform: scale(1.15);
+    font-weight: bold;
+}
+ 
+table,
+th,
+td {
+ 
+    border: 5px solid rgba(170, 147, 198, 0.587);
+    border-radius: 15px;
+    margin-top: 30px;
+}
+ 
+.options {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+ 
+.opt {
+    text-align: center;
+    background-color: #e1c37b;
+    justify-content: center;
+ 
+}
+ 
+.btn-danger1 {
+    background-color: #f95d5d;
+    color: white;
+}
+ 
+.leg {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 70%;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-title i {
+    vertical-align: middle;
+  }
+  .card:hover {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-title i {
+    vertical-align: middle;
+  }
+  

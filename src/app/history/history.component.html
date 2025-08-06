@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>History Cards</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div *ngIf="bPatient == true">
+      <div class="patientHeader">
+        <h1 id="patient-id">Medical History</h1>
+      </div>
+      <br /><br />
+      <div *ngIf="bpatientScreen == true">
+        <div
+          *ngIf="historyLst && historyLst.length === 0"
+          class="no-records-message"
+        >
+          No records to display.
+        </div>
+        <div *ngIf="historyLst && historyLst.length > 0" class="container mt-4">
+          <div class="row">
+            <div class="col-md-8 mb-4" *ngFor="let k of historyLst">
+              <div class="card" style="width: 900px">
+                <div class="card-body">
+                  <div class="display">
+                    <div class="display1">
+                      <h5><strong> Patient Id:</strong> {{ k.patientid }}</h5>
+                      <p><strong> Notes :</strong> {{ k.notes }}</p>
+                      <p>
+                        <strong> Treated Date :</strong> {{ k.treateddate }}
+                      </p>
+                    </div>
+                    <div class="display2">
+                      <img
+                        *ngIf="k.imagedata"
+                        [src]="'data:image/jpeg;base64,' + k.imagedata"
+                        alt="Report Image"
+                        width="250px"
+                        height="200px"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    [attr.data-bs-target]="'#modal' + k.historyid"
+                  >
+                    Show more
+                  </button>
+
+                  <div
+                    class="modal fade"
+                    [id]="'modal' + k.historyid"
+                    data-bs-backdrop="static"
+                    data-bs-keyboard="false"
+                    tabindex="-1"
+                    aria-labelledby="staticBackdropLabel"
+                    aria-hidden="true"
+                  >
+                    <div class="modal-dialog modal-dialog-centered">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="staticBackdropLabel">
+                            {{ k.patientid }}
+                          </h5>
+                          <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                          ></button>
+                        </div>
+                        <div class="modal-body">
+                          <p>
+                            <strong>Doctor treated:</strong> {{ k.docassigned }}
+                          </p>
+                          <p><strong>Description: </strong> {{ k.notes }}</p>
+                          <p>
+                            <strong>Prescription: </strong>{{ k.prescription }}
+                          </p>
+                          <p>
+                            <strong>Treated Date: </strong>{{ k.treateddate }}
+                          </p>
+                          <img
+                            *ngIf="k.imagedata"
+                            [src]="'data:image/jpeg;base64,' + k.imagedata"
+                            alt="Report Image"
+                            style="margin-left: 90px"
+                            width="275px"
+                            height="225px"
+                          />
+                        </div>
+                        <div class="modal-footer">
+                          <div class="buttons">
+                            <button
+                              type="button"
+                              class="btn btn-secondary"
+                              data-bs-dismiss="modal"
+                            >
+                              Close
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="doctorscreen" *ngIf="bPatient == false">
+      <div class="container my-5 p-4 shadow rounded bg-light">
+        <div class="mb-4">
+          <h2 class="text-primary">
+            <i class="bi bi-journal-medical me-2"></i>Medical History
+          </h2>
+          <p class="text-muted">
+            Access a patient's medical history using their <strong>Patient ID</strong>. You can view previously submitted doctor reports, update existing records, or add new history entries. This ensures a complete overview of the patient's past treatments and current condition — all in one place.
+          </p>
+        </div>
+      
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <label for="inputfield" class="form-label fw-semibold">
+              <i class="bi bi-person-badge me-2"></i>Enter Patient ID:
+            </label>
+            <input
+              type="text"
+              id="inputfield"
+              class="form-control form-control-lg"
+              [(ngModel)]="nPatientIdForDisplay"
+              placeholder="Enter Patient ID "
+            />
+          </div>
+          <div class="col-md-auto mt-3  mt-md-4">
+            <button class="btn btn-primary btn-lg" (click)="displayPatientSpecific()">
+              <i class="bi bi-search me-1"></i>Get History
+            </button>
+            <button
+            class="btn btn-primary btn-lg m-4"
+            (click)="addRecordDisplay()"
+          >
+          <i class="bi bi-plus-lg"></i>
+            Add
+          </button>
+          </div>
+        </div>
+      </div>
+      
+      <div *ngIf="bPatientSpecific == true">
+        <div
+          *ngIf="historyLst && historyLst.length === 0"
+          class="no-records-message"
+        >
+          No records to display for this patient.
+        </div>
+        <div *ngIf="historyLst && historyLst.length > 0" class="container mt-4">
+          <div class="row">
+            <div class="col-md-8 mb-4" *ngFor="let k of historyLst">
+              <div class="card"  style="width: 600px;">
+                <div class="card-body">
+                  <div class="display">
+                    <div class="display1">
+                      <h5><strong> Patient Id:</strong> {{ k.patientid }}</h5>
+                      <p><strong> Notes :</strong> {{ k.notes }}</p>
+                      <p>
+                        <strong> Treated Date :</strong> {{ k.treateddate }}
+                      </p>
+                    </div>
+                    <div class="display2">
+                      <img
+                        *ngIf="k.imagedata"
+                        [src]="'data:image/jpeg;base64,' + k.imagedata"
+                        alt="Report Image"
+                        width="250px"
+                        height="200px"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    [attr.data-bs-target]="'#modal' + k.historyid"
+                  >
+                    Show more
+                  </button>
+
+                  <div
+                    class="modal fade"
+                    [id]="'modal' + k.historyid"
+                    data-bs-backdrop="static"
+                    data-bs-keyboard="false"
+                    tabindex="-1"
+                    aria-labelledby="staticBackdropLabel"
+                    aria-hidden="true"
+                  >
+                    <div class="modal-dialog modal-dialog-centered">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="staticBackdropLabel">
+                            {{ k.patientid }}
+                          </h5>
+                          <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                          ></button>
+                        </div>
+                        <div class="modal-body">
+                          <p>
+                            <strong>Doctor treated:</strong> {{ k.docassigned }}
+                          </p>
+                          <p><strong>Description: </strong> {{ k.notes }}</p>
+                          <p>
+                            <strong>Prescription: </strong>{{ k.prescription }}
+                          </p>
+                          <p>
+                            <strong>Treated Date: </strong>{{ k.treateddate }}
+                          </p>
+                          <img
+                            *ngIf="k.imagedata"
+                            [src]="'data:image/jpeg;base64,' + k.imagedata"
+                            alt="Report Image"
+                            style="margin-left: 90px"
+                            width="275px"
+                            height="225px"
+                          />
+                        </div>
+                        <div class="modal-footer">
+                          <div class="buttons">
+                            <button
+                              class="btn btn-primary"
+                              data-bs-dismiss="modal"
+                              style="
+                                margin-left: 25px;
+                                margin: 4px;
+                                width: 85px;
+                              "
+                              (click)="editHistory(k)"
+                            >
+                              edit
+                            </button>
+                            <button
+                              class="btn btn-danger"
+                              style="
+                                margin-left: 25px;
+                                margin-top: 4px;
+                                margin: 4px;
+                                width: 90px;
+                              "
+                              (click)="deleteHistory(k.historyid)"
+                              data-bs-dismiss="modal"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="loginform" *ngIf="bDisplayAdd == true">
+        <h2 style="text-align: center;">{{ strDisplayHeader }}</h2>
+        <form [formGroup]="historyForm" (submit)="addorEditRecord()">
+          Appointmentid: <br />
+          <input
+            type="text"
+            name="appointmentid"
+            formControlName="appointmentid"
+          />
+          <br />
+
+          Doctor Assigned : <br />
+          <input type="text" name="docassigned" formControlName="docassigned" />
+          <br />
+
+          Notes : <br />
+          <input type="text" name="notes" formControlName="notes" /> <br />
+
+          Patient Id: <br />
+          <input type="text" name="patientid" formControlName="patientid" />
+          <br />
+
+          Prescription: <br />
+          <input
+            type="text"
+            name="prescription"
+            formControlName="prescription"
+          />
+          <br />
+
+          Treated Date: <br />
+          <input type="date" name="treateddate" formControlName="treateddate" />
+          <br />
+
+          Report: <br />
+          <input type="file" (change)="onImageSelected($event)" /> <br /><br />
+
+          <button class="btn btn-success" type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

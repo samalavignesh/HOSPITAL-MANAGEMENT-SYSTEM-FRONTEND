@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Left side image -->
+    <div class="shared-background left-side">
+      <img src="doctorlogin2.jpg" alt="Doctor Login" class="side-image" />
+    </div>
+
+    <!-- Right side form -->
+    <div class="shared-background right-side">
+      <div class="form-wrapper">
+        <h2>Doctor Login</h2>
+
+        <form [formGroup]="doctorLoginForm" (submit)="handleDoctorLogin()">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" formControlName="email" placeholder="Enter your email" />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" formControlName="password" placeholder="Enter your password" />
+          </div>
+
+          <button type="submit" class="submit-btn">Login</button>
+
+          <div class="form-group text-center">
+            <p class="small">
+              Don’t have an account?
+              <a href="/doctorregister" class="text-link">Create Account</a>
+            </p>
+            <p class="small">
+              <a href="/login" class="text-link">Go to Patient Login</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

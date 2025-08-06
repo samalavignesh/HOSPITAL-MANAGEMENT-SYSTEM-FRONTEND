@@ -1,0 +1,235 @@
+
+body {
+  font-family: 'Roboto', sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+ 
+h1, h2 {
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+ 
+h5 {
+  color: #34495e;
+  font-weight: 600;
+}
+ 
+p {
+  color: #555;
+}
+ 
+strong {
+  color: #2c3e50;
+}
+ 
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+ 
+.btn-primary {
+  background: linear-gradient(135deg, #6dd5ed, #3498db);
+  border: none;
+  color: white;
+}
+ 
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2980b9, #6dd5ed);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+ 
+.btn-secondary {
+  background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+  border: none;
+  color: white;
+}
+ 
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+ 
+.btn-info {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  border: none;
+  color: white;
+}
+ 
+.btn-info:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+ 
+.btn-danger {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  border: none;
+  color: white;
+}
+ 
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+ 
+.btn-success {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  border: none;
+  color: white;
+}
+ 
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+ 
+.card {
+  background: #e8daef;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+  border: none;
+  padding: 20px;
+}
+ 
+.card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+ 
+.card-body {
+  padding: 15px;
+}
+ 
+.display {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+ 
+.display1 {
+  flex: 1;
+  padding-right: 20px;
+}
+ 
+.display2 {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+ 
+.display2 img {
+  height: 120px;
+  width: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: grayscale(50%);
+  transition: filter 0.3s ease;
+}
+ 
+.display2 img:hover {
+  filter: grayscale(0%);
+}
+ 
+#loginform {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  max-width: 650px;
+  margin: 40px auto;
+  border: 1px solid #e0e0e0;
+}
+ 
+#loginform h2 {
+  margin-bottom: 25px;
+  color: #34495e;
+}
+ 
+input[type="text"],
+input[type="date"],
+input[type="file"] {
+  width: calc(100% - 24px);
+  padding: 14px;
+  margin-bottom: 20px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+ 
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="file"]:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+ 
+#patient-id {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+ 
+.container.mt-4 {
+  padding-top: 20px;
+}
+ 
+.col-md-8.mb-4,
+.col-md-8.mb-5 {
+  display: flex;
+  justify-content: center;
+}
+ 
+#card {
+  margin-bottom: 25px;
+}
+ 
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+ 
+.modal-header {
+  background-color: bisque;
+}
+ 
+ 
+.no-records-message {
+  text-align: center;
+  font-size: 1.3em; 
+  color: #666; 
+  margin-top: 50px; 
+  padding: 30px; 
+  border: 1px solid #cceeff; 
+  border-radius: 10px; 
+  background-color: #e0f2f7;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+  font-weight: 500; 
+  max-width: 500px; 
+  margin-left: auto; 
+  margin-right: auto; 
+  line-height: 1.5; 
+}
+ 
+
+.no-records-message:hover {
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12); 
+  transition: all 0.3s ease-in-out; 
+}
+ 
+
+ 
+.patientHeader{
+  text-align: center;
+}
+ 

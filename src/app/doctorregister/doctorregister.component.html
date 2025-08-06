@@ -1,0 +1,72 @@
+<div class="container">
+  <!-- Left Side: Image -->
+  <div class="left-side">
+    <img src="doctorregister.jpg" alt="Doctor Image" class="background-image" />
+  </div>
+
+  <!-- Right Side: Form -->
+  <div class="form-wrapper">
+    <h2>Doctor Registration</h2>
+
+    <form [formGroup]="doctorForm" (submit)="AddingOrEditRecord()">
+
+      <div class="form-group">
+        <label for="doctorname">Doctor Name</label>
+        <input type="text" id="doctorname" formControlName="doctorname" />
+      </div>
+
+      <div class="form-group">
+        <label for="mail">Email</label>
+        <input type="email" id="mail" formControlName="mail" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" formControlName="password" />
+      </div>
+
+      <div class="form-group">
+        <label for="phoneno">Phone Number</label>
+        <input type="text" id="phoneno" formControlName="phoneno" />
+      </div>
+
+      <div class="form-group">
+        <label for="domain">Specialization</label>
+        <select formControlName="domain">
+          <option value="" disabled selected>Select Specialization</option>
+                <option value="general physician">General Physician</option>
+                <option value="dentist">Dentist</option>
+                <option value="dermotologist">Dermotologist</option>
+                <option value="neurologist">Neurologist</option>
+                <option value="cardiologist">Cardiologist</option>
+                <option value="orthopedist">Orthopedist</option>
+                <option value="nephrologist">Nephrologist</option>
+                <option value="pediatrician">Pediatricians</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="experience">Experience (Years)</label>
+        <input type="text" id="experience" formControlName="experience" />
+      </div>
+
+      <div class="form-group">
+        <label for="degree">Degree</label>
+        <input type="text" id="degree" formControlName="degree" />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" formControlName="address" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Register</button>
+
+      <div class="form-group" style="text-align: center; margin-top: 10px;">
+        <p class="small">Already have an account?
+          <a href="/doctorlogin" class="text-decoration-none">Login</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<!-- Profile Page -->
+<div
+  class="container min-vh-100 d-flex justify-content-center p-4" style="height: 1300px
+  ;">
+  <div   *ngIf="bshowProfile==true" class="card p-4" style="max-width: 600px; width: 100%;">
+    <div class="card-body text-center" style="margin-bottom: 40px;" >
+      <h3 class="card-title mb-4 text-dark">👤 Doctor Profile</h3>
+ 
+      <div class="border rounded p-3 bg-white text-start mb-4">
+        <p><strong>ID:</strong> {{ userObj.doctorid}}</p>
+        <p><strong>Name:</strong> {{ userObj.doctorname | capitalize }}</p>
+        <p><strong>Email:</strong> {{ userObj.mail }}</p>
+        <p><strong>Password:</strong> {{ userObj.password }}</p>
+        <p><strong>Phone:</strong> {{ userObj.phoneno }}</p>
+        <p><strong>Domain:</strong> {{ userObj.domain | capitalize }}</p>
+        <p><strong>Experience:</strong> {{ userObj.experience }}</p>
+        <p><strong>Degree:</strong> {{ userObj.degree  | uppercase}}</p>
+        <p><strong>Address:</strong> {{ userObj.address }}</p>
+      </div>
+ 
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <button class="btn btn-warning" (click)="handleUpdate(userObj)" >
+          <i class="bi bi-pencil-square"></i> Update
+        </button>
+        <button class="btn btn-danger" (click)="handleDelete(userObj)">
+          <i class="bi bi-trash3"></i> Delete
+        </button>
+        <button class="btn btn-secondary" (click)="handleLogout()" >
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+      </div>
+    </div>
+  </div>
+ 
+  <div *ngIf="bshowProfile == false" class="d-flex  ">
+    <form [formGroup]="updateForm" (ngSubmit)="handleUpdateSubmit()" class="p-4 rounded shadow-lg bg-white" style="min-width: 500px;  
+    animation: slideUp 0.8s ease;min-height: 600px;">
+      <!-- <h3 class="text-center mb-4 text-primary"><i class="bi bi-person-lines-fill me-2"></i>Update Doctor Profile</h3> -->
+      
+      <h2>Update Profile</h2>
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" formControlName="name" class="form-control" placeholder="Enter updated name">
+      </div>
+  
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="text" formControlName="email" class="form-control" placeholder="Enter updated email" readonly>
+      </div>
+  
+      <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input type="text" formControlName="phone" class="form-control" placeholder="Enter updated phone">
+      </div>
+  
+      <div class="mb-3">
+        <label class="form-label">Address</label>
+        <input type="text" formControlName="address" class="form-control" placeholder="Enter updated address">
+      </div>
+  
+      <div class="mb-3">
+        <label class="form-label">Degree</label>
+        <input type="text" formControlName="degree" class="form-control" placeholder="Enter updated degree">
+      </div>
+  
+      <div class="mb-3">
+        <div class="form-group">
+          <label for="domain">Specialization</label>
+          <select formControlName="domain">
+            <option value="" disabled selected>Select Specialization</option>
+                  <option value="general physician">General Physician</option>
+                  <option value="dentist">Dentist</option>
+                  <option value="dermotologist">Dermotologist</option>
+                  <option value="neurologist">Neurologist</option>
+                  <option value="cardiologist">Cardiologist</option>
+                  <option value="orthopedist">Orthopedist</option>
+                  <option value="nephrologist">Nephrologist</option>
+                  <option value="pediatrician">Pediatricians</option>
+          </select>
+        </div>
+      </div>
+  
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" formControlName="password" class="form-control" placeholder="Enter updated password">
+      </div>
+  
+      <div class="mb-3">
+        <label class="form-label">Experience</label>
+        <input type="text" formControlName="experience" class="form-control" placeholder="Enter updated experience">
+      </div>
+  
+      <button type="submit" class="btn btn-primary w-100 mt-3"><i class="bi bi-save me-2"></i>Update Profile</button>
+    </form>
+  </div>
+  
+</div>
+ 
+ 

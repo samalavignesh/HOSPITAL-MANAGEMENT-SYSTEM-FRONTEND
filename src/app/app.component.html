@@ -1,0 +1,43 @@
+<div class="div_container">
+ 
+  <div class="main_container">
+      <div class="navbar navbar-expand-lg ">
+          <span class="logo"> <img src="Logo.jpg" width="40px" style="border-radius: 50%;" alt=""> Hospital Care</span>
+          <span *ngIf="bName==true && bpatient " style="font-weight: bolder;font-size: large;" >Welcome {{patientname | capitalize}}</span>
+          <span *ngIf="bName==true && !bpatient " style="font-weight: bolder;font-size: large;" >Welcome  Doctor {{patientname | capitalize}}</span>
+
+          <nav>
+              <ul class="nav_items">
+                  <li><a class="nav-link" href="/">Home</a></li>
+                  <li><a class="nav-link" href="#services">Services</a></li>
+                  <li><a class="nav-link" href="#about">About Us</a></li>
+                  <li><a class="nav-link" href="#contact">Contact Us</a></li>
+
+                  <li *ngIf="isLogged==false">
+                    <a class="nav-link" href="/login">Login</a>
+                  </li>
+                  <li *ngIf="isLogged==true" class="profile-dropdown-container">
+                      <div class="profile-icon-wrapper" (click)="toggleDropdown()">
+                        <i class="bi bi-person"></i>
+                      </div>
+                      <div class="dropdown-menu" [class.show]="isDropdownOpen">
+                          
+                          <ul class="menu-list">
+                              <ng-container *ngIf="bpatient; else doctorProfileLink">
+                                  <li><a class="nav-link" (click)="toggleDropdown()" routerLinkActive="active" routerLink="/patientprofile"> <i class="bi bi-person"></i> Account</a></li>
+                              </ng-container>
+                              <ng-template #doctorProfileLink>
+                                  <li><a class="nav-link" (click)="toggleDropdown()" routerLinkActive="active" routerLink="/doctorprofile"> <i class="bi bi-person"></i> Account</a></li>
+                              </ng-template>
+                              <li class="separator"></li>
+                              <li><a (click)="logout()" style="cursor: pointer;"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                          </ul>
+                      </div>
+                  </li>
+                  </ul>
+          </nav>
+      </div>
+  </div>
+ 
+  <router-outlet></router-outlet>
+</div>
